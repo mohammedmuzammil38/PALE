@@ -71,17 +71,19 @@ function Layout({ children }: { children: React.ReactNode }) {
 
     setError(null);
 
-    // 🔑 sanitize id
-    const safeId = (id as string)
+    // 🛠 Normalize and sanitize ID
+    const rawId = Array.isArray(id) ? id[0] : id; // handle array case
+    const safeId = String(rawId)
       .toLowerCase()
       .replace(/[^a-z0-9_-]/g, ""); // only keep allowed chars
 
+    console.log("Raw useParams() value:", id);
+    console.log("Joining call with safe ID:", safeId);
+
     if (!safeId) {
-      setError("Invalid call ID");
+      setError("Invalid call ID (after sanitization)");
       return;
     }
-
-    console.log("Joining call with ID:", safeId);
 
     const streamCall = client.call("default", safeId);
 
