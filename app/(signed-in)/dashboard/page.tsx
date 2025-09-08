@@ -16,7 +16,10 @@ function Dashboard() {
 
   const handleCall = () => {
     if (!channel) return;
-    router.push('/dashboard/video-call/${channel.id}');
+    const rawId = String(channel.id ?? "");
+    const safeId = rawId.toLowerCase().replace(/[^a-z0-9_-]/g, "");
+    if (!safeId) return;
+    router.push(`/dashboard/video-call/${safeId}`);
     setOpen(false);
   };
 
